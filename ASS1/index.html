@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>☕ Cafe Admin</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Orders</li>
+            <li>Menu</li>
+            <li>Tables</li>
+            <li>Customers</li>
+            <li>Reports</li>
+            <li>Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <div class="header">
+            <input type="text" placeholder="Search orders...">
+            <div class="admin">Admin</div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>Today's Orders</h3>
+                <p>145</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p>₹1,9000</p>
+            </div>
+
+            <div class="card">
+                <h3>Menu Items</h3>
+                <p>58</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Tables</h3>
+                <p>12</p>
+            </div>
+        </div>
+
+        <!-- Sales Graph -->
+        <div class="chart-section">
+            <h2>Weekly Sales Overview</h2>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="table-section">
+            <h2>Recent Orders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#101</td>
+                        <td>Meenal</td>
+                        <td>Latte, Sandwich</td>
+                        <td>₹300</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>#102</td>
+                        <td>Raj</td>
+                        <td>Cappuccino</td>
+                        <td>₹250</td>
+                        <td>Pending</td>
+                    </tr>
+                    <tr>
+                        <td>#103</td>
+                        <td>Janhavi</td>
+                        <td>Espresso, Cake</td>
+                        <td>₹350</td>
+                        <td>Completed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Chart Script -->
+<script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Sales (₹)',
+                data: [1200, 1500, 1700, 1400, 1900, 2200, 1800],
+                backgroundColor: '#6d4c41'
+            }]
+        },
+       
+    });
+</script>
+
+</body>
+</html>
